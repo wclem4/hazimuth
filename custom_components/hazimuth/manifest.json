@@ -1,0 +1,13 @@
+{
+  "domain": "hazimuth",
+  "name": "HAzimuth",
+  "codeowners": ["@wclem4"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "websocket_api"],
+  "documentation": "https://github.com/wclem4/hazimuth",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/wclem4/hazimuth/issues",
+  "single_config_entry": true,
+  "version": "0.3.3"
+}

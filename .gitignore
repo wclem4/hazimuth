@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+node_modules/
+.env
+.env.*
+.storage/
+secrets.yaml
+*.token
+*.key
+*.pem
+*.log
+*.db*
+/hazimuth.zip

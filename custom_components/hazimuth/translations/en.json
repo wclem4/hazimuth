@@ -1,0 +1,36 @@
+{
+  "title": "HAzimuth",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up HAzimuth",
+        "description": "Use Home Assistant's location in any U.S. state or enter a city or airport below. The precipitation radar covers the lower 48 states. Aircraft lookups send the center rounded to whole degrees to adsb.fi for personal, non-commercial use. Weather requests cover broad regions.",
+        "data": {
+          "aircraft": "Allow nearby aircraft and flight trails",
+          "center": "Optional map center (latitude, longitude)"
+        },
+        "data_description": {
+          "center": "Leave blank to use Home Assistant. For example, enter 39.74, -104.99 for Denver."
+        }
+      },
+      "reconfigure": {
+        "title": "Change HAzimuth settings",
+        "description": "Use Home Assistant's location in any U.S. state or enter a city or airport below. The precipitation radar covers the lower 48 states. Aircraft lookups send the center rounded to whole degrees to adsb.fi for personal, non-commercial use. Weather requests cover broad regions.",
+        "data": {
+          "aircraft": "Allow nearby aircraft and flight trails",
+          "center": "Optional map center (latitude, longitude)"
+        },
+        "data_description": {
+          "center": "Leave blank to use Home Assistant. For example, enter 39.74, -104.99 for Denver."
+        }
+      }
+    },
+    "error": {
+      "invalid_center": "Use latitude, longitude within a U.S. state or set Home Assistant's location first."
+    },
+    "abort": {
+      "single_instance_allowed": "HAzimuth is already configured.",
+      "reconfigure_successful": "Settings saved. Refresh the dashboard to use the new map settings."
+    }
+  }
+}

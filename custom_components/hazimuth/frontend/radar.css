@@ -1,0 +1,228 @@
+:host {
+  display:block; width:100%; container-type:inline-size; color-scheme:dark;
+  --cyan:#96e6ff; --dim:#acc4d4; --line:#abc6d52b; --pad:14px;
+}
+* {box-sizing:border-box}
+[hidden] {display:none !important}
+.radar {
+  position:relative; isolation:isolate; overflow:hidden;
+  height:calc(100vh - var(--header-height,56px));
+  height:calc(100dvh - var(--header-height,56px));
+  background:#122632; color:#eff9ff; font:14px/1.4 system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent; font-variant-numeric:tabular-nums;
+}
+button, input {margin:0; font:inherit; color:inherit; cursor:pointer; touch-action:manipulation}
+button {
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  min-height:42px; padding:0 11px; border:0; background:transparent; font-weight:550;
+}
+button:disabled {opacity:.46; cursor:default}
+button:focus-visible, a:focus-visible, #scene:focus-visible {outline:2px solid var(--cyan); outline-offset:-3px}
+button[aria-expanded="true"], #preset[aria-pressed="true"] {background:#17455b; color:var(--cyan)}
+@media (hover:hover) {
+  button:hover:enabled {background-color:#8bdfff20}
+  a:hover {text-decoration:underline}
+}
+ha-icon {--mdc-icon-size:21px; display:inline-flex; flex:none}
+a {color:inherit; text-decoration:none}
+#scene, #motion, canvas, #airspace {position:absolute; inset:0; width:100%; height:100%}
+#motion, canvas {transform-origin:0 0}
+#motion {will-change:transform}
+#scene.dragging #sweep {animation-play-state:paused}
+#scene {
+  contain:strict; overflow:hidden; touch-action:none; overscroll-behavior:contain;
+  cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+}
+#scene.dragging, #scene.dragging .plane {cursor:grabbing}
+canvas, #airspace, #center, #sweep {pointer-events:none}
+#lightning {opacity:.14}
+#weather[hidden] + #lightning {opacity:.72}
+#lightning[hidden] + #activity {display:none}
+#warningPins {position:absolute; inset:0; pointer-events:none}
+.alert-badge {
+  position:absolute; transform:translate(-50%,-50%); touch-action:none; pointer-events:auto;
+  background:#081523f5; border:1.5px solid var(--severity); border-radius:16px;
+  box-shadow:0 0 0 1px #05111acc,0 2px 5px #06142480;
+  height:26px; min-height:0; padding:0 9px 0 6px; gap:4px;
+  font-size:12px; line-height:1; font-weight:600; white-space:nowrap;
+}
+.alert-badge::before {content:""; position:absolute; inset:-4px}
+.alert-badge.watch {border-style:dashed}
+.alert-badge.compact {width:26px; padding:0}
+.alert-badge ha-icon {--mdc-icon-size:17px; color:var(--severity); pointer-events:none}
+.alert-badge.small {width:18px; height:18px; border-width:1px}
+.alert-badge.small ha-icon {--mdc-icon-size:13px}
+.alert-badge.small::before {inset:-7px}
+.alert-badge:hover, .alert-badge:focus-visible {background:#173048}
+#center {
+  display:grid; place-items:center; position:absolute; transform:translate(-50%,-50%);
+  width:25px; height:25px; color:#102b35; background:#a5f3df; border-radius:50%;
+  box-shadow:0 0 0 2px #10232f, 0 2px 9px #071820a6;
+}
+#center ha-icon {--mdc-icon-size:17px}
+#sweep {
+  position:absolute; height:1px; transform-origin:0 50%; animation:scan 12s linear infinite;
+  background:#60f5df73;
+}
+#sweep::before {
+  content:""; position:absolute; bottom:100%; width:100%; aspect-ratio:10;
+  clip-path:polygon(0 100%,100% 0,100% 100%);
+  background:linear-gradient(174deg,transparent 40%,#3ae8d21f 75%);
+}
+@keyframes scan {to {transform:rotate(360deg)}}
+.plane {
+  position:absolute; top:0; left:0; pointer-events:auto; padding:0; min-height:0;
+  width:36px; height:36px; border-radius:50%; color:#a7edff; touch-action:none;
+}
+.leg {position:absolute; left:50%; top:50%; transform-origin:left; height:1.3px; background:#92e2fdca; pointer-events:none; z-index:-1}
+.plane[aria-pressed="true"] .leg {height:2px; background:#ffd181}
+.plane svg {width:22px; stroke:#071726; stroke-width:2; stroke-linejoin:round; paint-order:stroke; pointer-events:none}
+.dense .plane svg {width:17px}
+.plane.rotor {color:#ffd1ff}
+.plane[aria-pressed="true"] {z-index:1; color:#ffdc80; background:#331d00a3; box-shadow:0 0 0 1px #ffde87}
+.plane[aria-pressed="true"] svg {width:24px}
+.compact .plane:not(.group):not([aria-pressed="true"]) svg {display:none}
+.compact .plane:not(.group):not([aria-pressed="true"])::before {
+  content:""; width:7px; height:7px; background:currentColor; border-radius:50%;
+  box-shadow:0 0 0 1.5px #081923, 0 0 5px #91e5fc52;
+}
+.plane.group {
+  width:27px; height:27px; border:1px solid #81dcfb;
+  color:#c2f0ff; background:#0c354bea; box-shadow:0 1px 4px #00172596;
+  font-size:12px; font-weight:650; cursor:zoom-in;
+}
+.plane.group:hover {background:#185974; color:white}
+.glass {
+  display:flex; align-items:center; overflow:hidden;
+  background:#09141ff2; box-shadow:0 3px 12px #03131c45; border:1px solid var(--line); border-radius:13px;
+}
+header {
+  position:absolute; top:var(--pad); left:var(--pad); right:var(--pad);
+  display:flex; justify-content:space-between; pointer-events:none;
+}
+header .glass {pointer-events:auto}
+#mode {padding:0 13px; display:flex; gap:7px; align-items:center; font-size:13px; font-weight:600}
+#mode::before {content:""; border-radius:50%; width:7px; height:7px; background:var(--dim)}
+#mode[data-state="Live"]::before {background:#70efbc; box-shadow:0 0 0 3px #70efbc1a}
+#mode[data-state="Delayed"]::before, #mode[data-state="Replay"]::before {background:#ffbc71}
+#trafficToggle, #preset:not([hidden]) + #layers, #national {border-left:1px solid var(--line)}
+#national {padding:0 12px; color:var(--cyan); font-size:13px; font-weight:600}
+#coverage {margin-top:0; padding:4px 3px 8px}
+#alerts details details {margin:8px 0 0 12px}
+#trafficToggle ha-icon {transform:rotate(35deg); color:var(--cyan); --mdc-icon-size:19px}
+nav {position:absolute; right:var(--pad); top:50%; transform:translateY(-50%); flex-direction:column}
+nav button {width:43px}
+nav button+button {border-top:1px solid var(--line)}
+#locate {color:var(--cyan)}
+#timeline {
+  position:absolute; bottom:var(--pad); left:50%; transform:translateX(-50%);
+  width:min(430px,calc(100% - 520px)); padding:0 4px; gap:3px;
+}
+#play {color:var(--cyan); padding:0; width:40px; border-radius:50%}
+#play ha-icon {--mdc-icon-size:24px}
+#mode[data-state="Forecast"] {color:#e1d3ff}
+#mode[data-state="Forecast"]::before {background:#c9adff}
+#forecast {color:var(--cyan); font-size:13px; padding:0 10px; border-left:1px solid var(--line)}
+#forecast[aria-pressed="true"] {color:#92efbe}
+#timeline:has(#forecast[aria-pressed="true"]) #scrub {accent-color:#cfb7ff}
+#timeline:has(#forecast[aria-pressed="true"]) #now {color:#e1d3ff}
+#forecastNote {color:#e1d3ff}
+#forecastError {position:absolute; bottom:90px; left:50%; transform:translateX(-50%); color:#ffd486; padding:6px 12px}
+#now {font-size:13px; min-width:76px; padding:0 7px; border-radius:10px}
+#now[aria-pressed="false"] {color:#ffcd80}
+input[type="range"] {flex:1; min-width:30px; width:100%; height:32px; accent-color:var(--cyan)}
+#scale, #credit {
+  position:absolute; bottom:var(--pad); font-size:11px; line-height:16px;
+  text-shadow:0 1px 3px #00151d,0 0 3px #00151d; color:#deedf4;
+}
+#scale {
+  left:var(--pad); text-align:center; font-weight:600; pointer-events:none;
+  border-bottom:2px solid currentColor; white-space:nowrap; box-shadow:0 1px #07141d;
+}
+#scale::before, #scale::after {content:""; position:absolute; bottom:0; height:4px; border-left:2px solid currentColor}
+#scale::before {left:0}
+#scale::after {right:0}
+#credit {right:var(--pad); padding:2px 6px; background:#09141fb8; border-radius:5px}
+#alerts, .panel {
+  display:block; position:absolute; top:calc(var(--pad) + 52px); left:var(--pad);
+  width:min(356px,100% - 2 * var(--pad)); max-height:calc(100% - 2 * var(--pad) - 130px);
+  overflow:auto; overscroll-behavior:contain; z-index:2;
+}
+#alerts {width:fit-content; max-width:calc(100% - 85px); max-height:30%; padding:8px 13px; color:#ffd486; z-index:1}
+#alerts:has(details[open]) {max-height:55%}
+#alerts summary {color:var(--severity,#e1ecf5)}
+#alerts summary ha-icon {--mdc-icon-size:17px; vertical-align:-3px; margin-right:5px}
+.bulletin p.severity {color:var(--severity); font-weight:600}
+.bulletin p {white-space:pre-line; overflow-wrap:anywhere}
+summary {cursor:pointer; font-weight:550}
+details p {max-width:420px; margin:5px 0; font-size:13px; color:#eaf5ff}
+#options {left:auto; right:var(--pad); padding:12px; width:min(310px,100% - 2 * var(--pad))}
+.toggles button {width:100%; justify-content:start; gap:10px; font-weight:500; border-radius:8px}
+.toggles i {margin-left:auto; width:30px; height:18px; border-radius:12px; background:#476074; padding:3px}
+.toggles i::after {content:""; display:block; width:12px; height:12px; background:#e7f2fa; border-radius:50%}
+.toggles [aria-pressed="true"] ha-icon {color:var(--cyan)}
+.toggles [aria-pressed="true"] i {background:var(--cyan)}
+.toggles [aria-pressed="true"] i::after {margin-left:auto; background:#143042}
+#conditions, .notes, .opacity, #issues, #replaying {margin:10px 6px 0; font-size:12px; color:var(--dim)}
+#issues {color:#ffcd80}
+#hazardKey {border-top:1px solid var(--line); padding-top:10px}
+.lineKey, #severityKey {display:flex; flex-wrap:wrap; gap:5px 12px; margin-bottom:7px; color:#eff9ff}
+.lineKey span, #severityKey span {display:inline-flex; align-items:center; gap:5px}
+.lineKey span::before {content:""; width:24px; border-top:2px solid currentColor}
+.lineKey span:first-child::before {border-top-style:dashed}
+#severityKey {margin-top:5px; gap:6px; justify-content:space-between; font-size:11px}
+#severityKey span {border-top:3px solid var(--severity); padding-top:3px}
+.opacity, #legend, #stamps, #stamps span {display:flex; align-items:center; gap:10px}
+.opacity {border-top:1px solid var(--line); padding-top:9px}
+#legend b {flex:1; height:6px;  border-radius:5px}
+#stamps {margin-top:10px; flex-direction:column; align-items:stretch; gap:6px}
+#stamps span {gap:6px}
+#stamps time {margin-left:auto; color:#eaf5ff; text-align:right; font-weight:550}
+#boltTime ha-icon {color:#ffe58c}
+#stamps ha-icon {--mdc-icon-size:15px}
+h3 {margin:0; font-size:16px; line-height:22px}
+.pair {display:flex; align-items:center; justify-content:space-between; padding:14px 15px}
+#seen, #type, .row small, .facts span, .empty {font-size:12px; color:var(--dim)}
+.empty {padding:10px 15px 18px}
+.row {text-align:left; width:100%; padding:10px 15px; gap:12px; border-top:1px solid var(--line)}
+.row svg {width:20px; flex:none; color:var(--cyan)}
+.row span:first-of-type {flex:1; min-width:0}
+.row span:last-child {text-align:right}
+.row small {display:block; font-weight:400; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+#airport {padding:14px 16px}
+#airportCode {color:#d9c7ff; padding-right:25px}
+#airportName {margin:3px 24px 3px 0}
+#airportData, #runways {font-size:13px; color:var(--dim)}
+#runways div {border-top:1px solid var(--line); margin-top:8px; padding-top:8px}
+#runways b {color:#eaf5ff; margin-right:9px}
+#detail {padding:15px 16px 0}
+#close, #closeAirport {position:absolute; top:2px; right:2px; color:var(--dim); border-radius:50%}
+#callsign, #type {padding-right:24px; overflow-wrap:anywhere}
+#type {margin-top:3px}
+.facts {display:flex; gap:6px; justify-content:space-between; margin:14px 0}
+.facts b {display:block; font-size:13px; font-weight:600}
+#links {display:flex; gap:22px; border-top:1px solid var(--line)}
+#links a {display:flex; gap:6px; align-items:center; min-height:42px; color:var(--cyan); font-size:13px; font-weight:600}
+#links ha-icon {--mdc-icon-size:15px}
+@container (max-width:850px) {
+  .radar {--pad:10px}
+  .radar:has(#options:not([hidden]),#traffic:not([hidden])) #alerts {visibility:hidden}
+  #timeline {width:min(360px,100% - 2 * var(--pad)); bottom:34px}
+  #credit, #scale {bottom:7px; font-size:10px}
+  #detail, #airport {top:auto; bottom:86px; width:min(370px,100% - 2 * var(--pad))}
+}
+@container (max-width:380px) {
+  header button {padding:0 9px; gap:5px}
+  #mode {padding:0 9px; font-size:12px}
+  #detail {padding-inline:11px}
+  .facts b {font-size:12px}
+}
+@media (max-height:520px) {
+  .radar {--pad:7px}
+  .panel {max-height:calc(100% - 70px)}
+  nav {top:calc(50% + 20px)}
+}
+#setup {
+  position:absolute; inset:0; z-index:5; justify-content:center; padding:24px;
+  background:#122632; text-align:center; border:0; border-radius:0;
+}

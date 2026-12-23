@@ -1,0 +1,11 @@
+Map data © OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+
+The map files here are derived from the Protomaps basemap (2026-12-22)
+and include Natural Earth public-domain data. The map database is available
+under the Open Database License 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+https://docs.protomaps.com/basemaps/downloads
+
+The MIT license covers the HAzimuth code. See tools/build_atlas.py for
+the selection and conversion of the map data.
